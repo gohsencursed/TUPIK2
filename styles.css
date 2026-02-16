@@ -1,0 +1,513 @@
+
+/* ============================================================
+   ПОЛНЫЙ РЕЗИНОВЫЙ АДАПТИВНЫЙ CSS (mobile-first)
+   Целевые точки: 360px (mobile), 768px (tablet), 1366px, 1920px
+   Этот файл заменяет весь предыдущий CSS — вставьте целиком
+   ============================================================ */
+
+/* =========================================
+   :root — переменные и fluid базовые значения
+   ========================================= */
+:root{
+  --max-site-width: 1400px;
+  --gutter: clamp(12px, 4vw, 64px);
+  --space-xs: clamp(6px, 1.2vw, 12px);
+  --space-sm: clamp(10px, 1.6vw, 18px);
+  --space-md: clamp(16px, 2.4vw, 28px);
+  --base-font: clamp(14px, 3.2vw, 18px);
+  --h1: clamp(36px, 10vw, 250px);
+  --h2: clamp(22px, 6.2vw, 100px);
+  --h3: clamp(18px, 4.2vw, 48px);
+  --radius-lg: 24px;
+  --accent: #922fe8;
+  --black: #1b1b1b;
+  --muted-bg: #f0f0f0;
+  --header-height: 368px;
+  --black-section-height: 654px;
+  --gray-section-top: 146px;
+  --gray-section-height: 643px;
+  --title-font-size: 250px;
+  --promo-header-font: 100px;
+  --promo-subheader-font: 67px;
+  --contact-bottom: -60px;
+}
+
+/* =========================================
+   СБРОС СТИЛЕЙ И БАЗОВЫЕ НАСТРОЙКИ (mobile-first)
+   ========================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: 'Jost', Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-size: var(--base-font);
+  line-height: 1.45;
+  color: #000;
+  background-color: var(--muted-bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Утилиты */
+.container {
+  width: 100%;
+  max-width: var(--max-site-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: border-box;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+img, picture, .responsive-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+a { text-decoration: none; color: inherit; }
+ul, ol { list-style: none; }
+
+/* =========================================
+   HEADER — резиновый, mobile-first
+   ========================================= */
+.header {
+  background-color: #fff;
+  padding: 0.75rem 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.header__grid {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "logo nav contacts";
+  align-items: center;
+  gap: var(--space-md);
+}
+.header__logo {
+  grid-area: logo;
+  justify-self: start;
+  margin-right: 0;
+}
+.logo { display: block; transition: opacity .25s ease; }
+.logo:hover { opacity: .85; }
+.logo__image { width: clamp(100px, 28vw, 276px); height: auto; object-fit: contain; }
+
+/* Навигация */
+.header__nav { grid-area: nav; justify-self: center; }
+.nav__list { display: flex; gap: clamp(12px,3vw,48px); align-items: center; flex-wrap: wrap; }
+.nav__link {
+  font-weight: 600;
+  font-size: clamp(14px,2.6vw,18px);
+  color: #000;
+  padding: .4rem 0;
+  position: relative;
+  transition: color .25s ease;
+}
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transition: width .25s ease;
+}
+.nav__link:hover { color: var(--accent); }
+.nav__link:hover::after { width: 100%; }
+
+/* Контактная информация */
+.header__contacts {
+  grid-area: contacts;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .25rem;
+}
+.contacts__address {
+  font-style: normal;
+  font-weight: 600;
+  font-size: clamp(12px,2vw,14px);
+  color: #000;
+  text-align: right;
+  line-height: 1.3;
+}
+.contacts__phone {
+  font-weight: 900;
+  font-size: clamp(16px,3.2vw,28px);
+  color: var(--accent);
+  transition: opacity .3s ease;
+  white-space: nowrap;
+}
+.contacts__phone:hover { opacity: .85; }
+
+/* Меню для мобильных */
+.header__menu-toggle {
+  display: flex;
+  grid-area: menu;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 34px;
+  height: 26px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.menu-toggle__line {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: #000;
+  border-radius: 3px;
+  transition: transform .25s ease, opacity .25s ease;
+}
+.header__menu-toggle.active .menu-toggle__line:nth-child(1) {
+  transform: translateY(10.5px) rotate(45deg);
+}
+.header__menu-toggle.active .menu-toggle__line:nth-child(2) { opacity: 0; }
+.header__menu-toggle.active .menu-toggle__line:nth-child(3) {
+  transform: translateY(-10.5px) rotate(-45deg);
+}
+
+/* =========================================
+   HERO / BLACK SECTION + GRAY CARD (резиново)
+   ========================================= */
+.section-header {
+  background-color: var(--black);
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  padding-top: var(--space-md);
+  padding-bottom: calc(var(--space-md) * 2);
+  margin-top: 0; /* управляется медиа */
+}
+
+/* Большой фон‑текст (фоновой заголовок) */
+.main-title {
+  font-size: var(--title-font-size);
+  line-height: 1;
+  color: #fff;
+  opacity: .08;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* Серая карточка с машинами */
+.image {
+  width: 90%;
+  max-width: 1744px;
+  margin: calc(var(--space-md) * -1) auto 0;
+  background: #2F2F2F;
+  border-radius: 63px;
+  overflow: hidden;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2.5rem 1.5rem 6rem;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Текстовый блок */
+.promo-header {
+  font-weight: 700;
+  font-size: clamp(28px, 8vw, 100px);
+  line-height: 1;
+  color: #ffffff;
+  text-align: center;
+  margin: 0 0 1rem 0;
+  position: relative;
+  z-index: 4;
+}
+.text-wrapper { color: var(--accent); }
+.span { color: #ffffff; }
+.promo-subheader {
+  font-weight: 700;
+  font-size: clamp(20px, 5.2vw, 67px);
+  line-height: 1;
+  color: #ffffff;
+  text-align: center;
+  margin: 0 0 1.5rem 0;
+  position: relative;
+  z-index: 4;
+}
+.promo-description {
+  font-weight: 300;
+  color: #ffffff;
+  font-size: clamp(14px, 3.2vw, 32px);
+  line-height: 1.1;
+  text-align: center;
+  margin: 1rem 0 2rem 0;
+  max-width: 420px;
+  position: relative;
+  z-index: 4;
+}
+
+/* Изображения машин — резиновое позиционирование */
+.truck-image {
+  position: absolute;
+  left: 0;
+  top: 12%;
+  width: clamp(120px, 28vw, 549px);
+  height: auto;
+  object-fit: cover;
+  z-index: 1;
+}
+.car-image {
+  position: absolute;
+  right: 0;
+  top: 18%;
+  width: clamp(95px, 24vw, 480px);
+  height: auto;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Элементы-указатели */
+.ellipse {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--accent);
+  border-radius: 50%;
+  z-index: 2;
+}
+.arrow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+/* =========================================
+   ФИОЛЕТОВАЯ КОНТАКТНАЯ ПЛАШКА (резиновая)
+   ========================================= */
+.contact-info {
+  background-color: var(--accent);
+  border-radius: 71px;
+  width: clamp(220px, 60%, 478px);
+  padding: clamp(10px,2.2vw,24px) clamp(16px,3.2vw,36px);
+  text-align: center;
+  position: relative;
+  margin: -40px auto 0;
+  z-index: 5;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 65px;
+  box-sizing: border-box;
+  container-type: inline-size; /* включаем container query */
+}
+.contact-label {
+  font-weight: 700;
+  color: #ffffff;
+  font-size: clamp(11px,2.2vw,17px);
+  margin: 0;
+  line-height: 1.2;
+  display: block;
+}
+.contact-number {
+  font-weight: 900;
+  color: #ffffff;
+  font-size: clamp(14px,3.2vw,30px);
+  line-height: 1;
+  margin-top: .25rem;
+  white-space: nowrap;
+  display: block;
+}
+.contact-number a { color: #ffffff; text-decoration: none; }
+
+/* =========================================
+   СЕКЦИЯ УСЛУГ — стили и сетка карточек
+   ========================================= */
+.services-section {
+  padding: clamp(40px,8vw,120px) 0;
+  background-color: var(--muted-bg);
+  position: relative;
+  z-index: 2;
+  margin-top: -40px;
+}
+.services-section .container {
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.services-container { width: 100%; text-align: center; }
+.services-section .section-title {
+  font-weight: 700;
+  font-size: clamp(20px,4.2vw,40px);
+  line-height: 1;
+  text-align: center;
+  margin: 0 auto 15px !important;
+  color: #000;
+  display: block;
+  position: static !important;
+  transform: none !important;
+}
+.services-section .section-title .text-wrapper { color: var(--accent); }
+.services-section .section-title .text-wrapper-2 { color: #000; }
+.services-section .section-description {
+  font-weight: 300;
+  font-size: clamp(14px,3vw,24px);
+  line-height: 1.2;
+  text-align: center;
+  color: #000;
+  max-width: 800px;
+  margin: 0 auto 50px !important;
+  display: block;
+  position: static !important;
+}
+
+/* Сетка карточек услуг */
+.services-grid {
+  display: grid;
+  gap: clamp(12px,2.4vw,28px);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: stretch;
+}
+
+/* Пример карточки услуги */
+.service-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: var(--space-sm);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.service-card__media { width: 100%; border-radius: 12px; overflow: hidden; }
+.service-card__title { font-weight: 700; font-size: clamp(16px,3.2vw,20px); margin-top: var(--space-sm); }
+.service-card__text { font-weight: 300; font-size: clamp(13px,2.6vw,16px); margin-top: var(--space-xs); color: #333; }
+
+/* =========================================
+   Container queries — адаптация компонента по ширине родителя
+   ========================================= */
+@container (min-width: 420px) {
+  .service-card { flex-direction: row; gap: var(--space-sm); align-items: center; }
+  .service-card__media { flex: 0 0 140px; }
+  .service-card__body { flex: 1; }
+}
+@container (min-width: 600px) {
+  .contact-info { padding: clamp(12px,2vw,28px) clamp(18px,3vw,36px); min-height: 95px; }
+}
+
+/* =========================================
+   Footer — базовые стили
+   ========================================= */
+.footer {
+  background: #fff;
+  padding: clamp(20px,4vw,40px) 0;
+  color: #111;
+}
+.footer .container { display: flex; flex-direction: column; gap: var(--space-sm); align-items: center; }
+.footer .footer-nav { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+.footer .copyright { font-size: clamp(12px,2.4vw,14px); color: #666; }
+
+/* =========================================
+   Минимальные размеры для тач‑элементов и доступность
+   ========================================= */
+.button {
+  min-height: 44px;
+  padding: .6rem 1rem;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+a:focus, button:focus, .nav__link:focus {
+  outline: 3px solid rgba(146,47,232,0.18);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* =========================================
+   Breakpoints (mobile-first): 768, 1366, 1920
+   ========================================= */
+
+/* Tablet and up (>=768px) */
+@media (min-width: 768px) {
+  :root { --max-site-width: 1200px; --gutter: clamp(20px,3vw,48px); }
+  .container { padding: 0 var(--gutter); }
+  .header { padding: 1rem 0; }
+  .header__grid { grid-template-columns: auto 1fr auto; gap: var(--space-md); }
+  .header__nav { display: block; }
+  .image { padding: 3rem 2rem 7rem; border-radius: 50px; }
+  .main-title { font-size: calc(var(--title-font-size) * 0.7); opacity: .12; white-space: nowrap; }
+  .promo-header { font-size: clamp(40px,6.5vw,100px); }
+  .promo-subheader { font-size: clamp(28px,4.5vw,67px); }
+  .promo-description { max-width: 360px; }
+  .contact-info { margin-top: -35px; border-radius: 55px; min-height: 95px; }
+  .truck-image { left: -20px; }
+  .car-image { right: -20px; }
+}
+
+/* Desktop 1366px and up (>=1366px) */
+@media (min-width: 1366px) {
+  :root { --max-site-width: 1400px; --gutter: clamp(28px,2vw,64px); }
+  .container { max-width: var(--max-site-width); }
+  .main-title { font-size: var(--title-font-size); opacity: .08; }
+  .image { max-width: 1744px; padding: 4rem 2rem 8rem; border-radius: 63px; }
+  .contact-info { width: clamp(320px, 32%, 478px); margin-top: -40px; }
+  .promo-header { font-size: clamp(60px,6vw,120px); }
+  .promo-subheader { font-size: clamp(40px,4.5vw,80px); }
+}
+
+/* Large screens 1920px and up (>=1920px) */
+@media (min-width: 1920px) {
+  :root { --max-site-width: 1800px; --gutter: 64px; }
+  .container { max-width: var(--max-site-width); }
+  .main-title { font-size: calc(var(--title-font-size) * 1.05); }
+  .promo-header { font-size: calc(var(--h2) * 1.2); }
+  .image { padding: 5rem 3rem 10rem; }
+}
+
+/* Landscape small height adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+  .section-header { padding-top: 12px; padding-bottom: 12px; }
+  .image { padding: 1rem 0 3.5rem; }
+  .truck-image, .car-image { display: none; }
+  .contact-info { width: 80%; max-width: 200px; padding: .5rem .8rem; min-height: 55px; margin-top: -10px; }
+}
+
+/* Скрываем машины на очень маленьких экранах */
+@media (max-width: 320px) {
+  .truck-image, .car-image { display: none; }
+  .main-title { white-space: normal; font-size: clamp(20px,8vw,36px); opacity: .25; }
+}
+

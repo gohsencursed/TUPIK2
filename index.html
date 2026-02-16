@@ -1,0 +1,203 @@
+### HTML шаблон (готово к вставке)
+
+```html
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Резиновый адаптив — Пример</title>
+  <meta name="description" content="Пример страницы с резиновым адаптивом для 360 / 768 / 1366 / 1920" />
+  <!-- Подключите ваш CSS (замените путь при необходимости) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header" role="banner">
+    <div class="container header__grid">
+      <div class="header__logo">
+        <a class="logo" href="#" aria-label="На главную">
+          <img class="logo__image" src="logo.svg" alt="Логотип">
+        </a>
+      </div>
+
+      <nav class="header__nav" role="navigation" aria-label="Главное меню">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#services">Услуги</a></li>
+          <li><a class="nav__link" href="#about">О нас</a></li>
+          <li><a class="nav__link" href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__contacts" aria-hidden="false">
+        <div class="contacts__address">г. Пример, ул. Главная, 1</div>
+        <div class="contacts__phone"><a href="tel:+1234567890">+1 (234) 567‑890</a></div>
+      </div>
+
+      <!-- Mobile menu toggle -->
+      <button class="header__menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="menu-toggle__line"></span>
+        <span class="menu-toggle__line"></span>
+        <span class="menu-toggle__line"></span>
+      </button>
+    </div>
+
+    <!-- Mobile nav (duplicate for accessibility; visibility controlled via CSS/JS) -->
+    <div id="mobile-nav" class="header__nav" aria-hidden="true">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#services">Услуги</a></li>
+        <li><a class="nav__link" href="#about">О нас</a></li>
+        <li><a class="nav__link" href="#contacts">Контакты</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO / BLACK SECTION -->
+  <section class="section-header" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="main-title" aria-hidden="true">АВТОСЕРВИС</h1>
+
+    <!-- Gray card with images and text -->
+    <div class="image" role="region" aria-label="Промо">
+      <!-- Decorative truck/car images: use picture/srcset for responsive images -->
+      <picture>
+        <source srcset="truck.avif" type="image/avif">
+        <source srcset="truck.webp" type="image/webp">
+        <img class="truck-image" src="truck.png" alt="" aria-hidden="true" loading="lazy">
+      </picture>
+
+      <picture>
+        <source srcset="car.avif" type="image/avif">
+        <source srcset="car.webp" type="image/webp">
+        <img class="car-image" src="car.png" alt="" aria-hidden="true" loading="lazy">
+      </picture>
+
+      <div class="promo-content container">
+        <h2 class="promo-header"><span class="text-wrapper">Профессиональный</span> ремонт</h2>
+        <div class="promo-subheader"><span class="span">Быстро. Надёжно. Доступно.</span></div>
+        <p class="promo-description">Полный спектр услуг по обслуживанию и ремонту автомобилей: от диагностики до сложных работ.</p>
+      </div>
+
+      <!-- Contact floating card -->
+      <div class="contact-info" id="contacts" role="region" aria-label="Контактная информация">
+        <span class="contact-label">Звоните прямо сейчас</span>
+        <span class="contact-number"><a href="tel:+1234567890">+1 (234) 567‑890</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <main>
+    <section id="services" class="services-section" aria-labelledby="services-title">
+      <div class="container">
+        <h2 id="services-title" class="section-title u-center"><span class="text-wrapper">Наши</span> услуги</h2>
+        <p class="section-description u-center">Коротко о ключевых направлениях — диагностика, техобслуживание, кузовные работы и т.д.</p>
+
+        <div class="services-grid">
+          <article class="service-card" role="article">
+            <div class="service-card__media">
+              <picture>
+                <source srcset="service1.avif" type="image/avif">
+                <img src="service1.jpg" alt="Диагностика" loading="lazy">
+              </picture>
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">Диагностика</h3>
+              <p class="service-card__text">Полная компьютерная диагностика двигателя и электроники.</p>
+            </div>
+          </article>
+
+          <article class="service-card" role="article">
+            <div class="service-card__media">
+              <picture>
+                <source srcset="service2.avif" type="image/avif">
+                <img src="service2.jpg" alt="Техобслуживание" loading="lazy">
+              </picture>
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">Техобслуживание</h3>
+              <p class="service-card__text">Плановое ТО, замена масел и фильтров, проверка ходовой части.</p>
+            </div>
+          </article>
+
+          <article class="service-card" role="article">
+            <div class="service-card__media">
+              <picture>
+                <source srcset="service3.avif" type="image/avif">
+                <img src="service3.jpg" alt="Кузовные работы" loading="lazy">
+              </picture>
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">Кузовные работы</h3>
+              <p class="service-card__text">Ремонт и покраска, восстановление геометрии кузова.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT (пример) -->
+    <section id="about" class="container" aria-labelledby="about-title" style="padding: clamp(24px,4vw,48px) 0;">
+      <h2 id="about-title" class="u-center">О нас</h2>
+      <p class="u-center" style="max-width:900px;margin:0.75rem auto 0;">
+        Наша команда — сертифицированные специалисты с многолетним опытом. Мы используем современное оборудование и оригинальные запчасти.
+      </p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <nav class="footer-nav" aria-label="Футер навигация">
+        <a href="#services">Услуги</a>
+        <a href="#about">О нас</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="copyright">© <span id="year"></span> Ваша компания</div>
+    </div>
+  </footer>
+
+  <!-- Минимальный JS: меню и год в футере -->
+  <script>
+    (function(){
+      // Меню для мобильных
+      const toggle = document.querySelector('.header__menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      const headerNav = document.querySelector('.header__nav');
+
+      if (toggle && mobileNav) {
+        toggle.addEventListener('click', function(){
+          const expanded = this.getAttribute('aria-expanded') === 'true';
+          this.setAttribute('aria-expanded', String(!expanded));
+          mobileNav.classList.toggle('active');
+          mobileNav.setAttribute('aria-hidden', String(expanded));
+          // анимация линий
+          this.classList.toggle('active');
+        });
+      }
+
+      // Подставляем текущий год
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Плавный скролл для внутренних ссылок (если нужно)
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function(e){
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // Закрываем мобильное меню при клике
+            if (mobileNav && mobileNav.classList.contains('active')) {
+              mobileNav.classList.remove('active');
+              toggle.classList.remove('active');
+              toggle.setAttribute('aria-expanded', 'false');
+              mobileNav.setAttribute('aria-hidden', 'true');
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+```
